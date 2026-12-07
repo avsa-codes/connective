@@ -105,7 +105,7 @@ export default function SignupScreen() {
       }
 
       setIsPhoneVerified(true);
-      router.replace('/');
+      router.replace('/(onboarding)/onboarding');
     } catch {
       setFormError('Unable to verify your code. Please try again.');
     } finally {
@@ -174,7 +174,7 @@ export default function SignupScreen() {
         name: trimmedName,
         email: normalizedEmail,
         password,
-        callbackURL: 'exp://192.168.1.4:8081/--/email-verified',
+        callbackURL: 'exp://10.98.152.184:8081/--/email-verified',
       });
 
       if (error) {

@@ -95,7 +95,11 @@ export default function EmailVerifiedScreen() {
 
       <AppButton
         title={isVerified ? 'Continue to Connective' : 'Go to login'}
-        onPress={() => router.replace(isVerified ? '/' : '/(auth)/login')}
+        onPress={() =>
+          router.replace(
+            isVerified ? '/(onboarding)/onboarding' : '/(auth)/login'
+          )
+        }
       />
     </View>
   );

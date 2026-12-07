@@ -17,7 +17,7 @@ datasource db {
 model User {
   id                  String    @id @default(uuid()) @db.Uuid
   name                String?
-  email               String?    @unique
+  email               String?   @unique
   emailVerified       Boolean   @default(false)
   phoneNumber         String?   @unique
   phoneNumberVerified Boolean?  @default(false)
@@ -339,6 +339,8 @@ model Product {
   minimumPrice       Decimal?                    @db.Decimal(10, 2)
   maximumPrice       Decimal?                    @db.Decimal(10, 2)
   availabilityStatus CatalogueAvailabilityStatus @default(AVAILABLE)
+  publicationStatus  CataloguePublicationStatus  @default(DRAFT)
+  draftData          Json?                       @db.JsonB
   sortOrder          Int                         @default(0)
   createdAt          DateTime                    @default(now())
   updatedAt          DateTime                    @updatedAt
@@ -387,6 +389,8 @@ model SalonService {
   maximumPrice       Decimal?                    @db.Decimal(10, 2)
   durationMinutes    Int?
   availabilityStatus CatalogueAvailabilityStatus @default(AVAILABLE)
+  publicationStatus  CataloguePublicationStatus  @default(DRAFT)
+  draftData          Json?                       @db.JsonB
   sortOrder          Int                         @default(0)
   createdAt          DateTime                    @default(now())
   updatedAt          DateTime                    @updatedAt
@@ -440,6 +444,7 @@ model MediaAsset {
   organizationId   String                @db.Uuid
   uploadedByUserId String?               @db.Uuid
   storageKey       String                @unique
+  storageProvider  MediaStorageProvider  @default(CLOUDFLARE_R2)
   originalFileName String
   mimeType         String
   fileSizeBytes    BigInt
@@ -501,6 +506,8 @@ model Lead {
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
   archivedAt      DateTime?
+
+  catalogueContext Json? @db.JsonB
 
   organization          Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   createdBy             User?                  @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
@@ -1266,6 +1273,14 @@ enum CatalogueAvailabilityStatus {
   @@map("catalogue_availability_status")
 }
 
+enum CataloguePublicationStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+
+  @@map("catalogue_publication_status")
+}
+
 enum CatalogueImageRole {
   PRIMARY
   GALLERY
@@ -1275,12 +1290,19 @@ enum CatalogueImageRole {
 
 // Module 5 enums
 
+enum MediaStorageProvider {
+  CLOUDFLARE_R2
+
+  @@map("media_storage_provider")
+}
+
 enum MediaType {
   IMAGE
   AUDIO
 
   @@map("media_type")
 }
+
 
 enum MediaProcessingStatus {
   PENDING

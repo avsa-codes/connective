@@ -27,7 +27,7 @@ export default function VerificationPendingScreen() {
     try {
       const { error: resendError } = await authClient.sendVerificationEmail({
         email,
-        callbackURL: 'exp://192.168.1.4:8081/--/email-verified',
+        callbackURL: 'exp://10.98.152.184:8081/--/email-verified',
       });
 
       if (resendError) {
